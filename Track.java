@@ -13,7 +13,9 @@ public class Track
     private String title;
     // Where the track is stored.
     private String filename;
-    
+    // Counts amount of tracks played.
+    private int playCount;
+    private boolean isPlaying;
     /**
      * Constructor for objects of class Track.
      * @param artist The track's artist.
@@ -23,6 +25,7 @@ public class Track
     public Track(String artist, String title, String filename)
     {
         setDetails(artist, title, filename);
+        isPlaying = false;
     }
     
     /**
@@ -85,4 +88,20 @@ public class Track
         this.filename = filename;
     }
     
+    public void resetCount(){
+        playCount = 0;
+    }
+    
+    public int addCount(){
+        playCount++;
+        return playCount;
+    }
+    
+    public void playTrack(){
+        isPlaying = true;
+    }
+    
+    public void stopPlayingTrack(){
+        isPlaying = false;
+    }
 }

@@ -115,9 +115,17 @@ public class MusicOrganizer
     public void playTrack(int index)
     {
         if(validIndex(index)) {
+            if(player != null){
+                for(Track aTrack : trackList){
+                    aTrack.stopPlayingTrack();
+                }
+                player.stop();
+            }
             Track track = trackList.get(index);
             player.startPlaying(track.getFilename());
             System.out.println("Now playing: " + track.getArtist() + " - " + track.getTitle());
+            track.playTrack();
+            track.addCount();
         }
     }
 
